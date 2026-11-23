@@ -10,10 +10,12 @@
 
 function abbrdirs () {
 
+  # —— constants ————————————————————————— #
+
+  local -r NUL=$'\0'
+
   # —— preprocessing ————————————————————— #
   # i.e. if these had to be cached, they could be
-
-  local -r FUNC="${(%):-%N}"
 
   local -rA _nameddirs=(
     "${(@kv)userdirs}"
@@ -27,8 +29,8 @@ function abbrdirs () {
   #  it won't break, but we won't be finding the most efficient abbreviation
   unset "_nameddirs[$USER]"
 
-  local -a nameddirs_joined
-  local dirname dirpath
+  local -a nameddirs_joined=()
+  local dirname= dirpath=
 
   for dirname dirpath in "${(@kv)_nameddirs}"; {
     nameddirs_joined+="$dirpath$NUL$dirname"
